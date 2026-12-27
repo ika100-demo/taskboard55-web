@@ -9,6 +9,12 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `3000` | HTTP port the server listens on. |
 | `NODE_ENV` | `production` (in the image) | Node environment. |
 
+## Task API
+
+| Variable | Default | Description |
+|---|---|---|
+| `TASK_API_URL` | _(unset — the task list and saving fail with their error messages)_ | Base URL of the Task API (`http://taskboard55-api` in the cluster). Server side only, never `NEXT_PUBLIC_`. |
+
 ## Observability
 
 | Variable | Default | Description |

@@ -10,6 +10,7 @@ tasks:
     covers: [AC-001.1, AC-001.2, AC-001.3, AC-001.4, AC-001.5, AC-001.6, AC-001.7]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Task list, add-task form, server action and contract adapter
     files: [app/actions.ts, app/_components/task-list.tsx, app/_components/task-form.tsx, app/globals.css, tests/task-list.test.tsx, tests/task-form.test.tsx, tests/actions.test.ts, tests/contract/adapter.ts]
