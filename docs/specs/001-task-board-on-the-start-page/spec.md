@@ -1,7 +1,7 @@
 ---
 spec_id: 001-task-board-on-the-start-page
 title: Task board on the start page
-status: building
+status: done
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard55-gitops:001-persistent-tasks-in-postgres-with-a-web
@@ -143,3 +143,4 @@ The browser talks only to the website (spec A3): the list is rendered on the ser
 - 2026-12-27 created from the system plan, with its criteria (spec 147)
 - 2026-12-27 approved
 - 2026-12-27 building
+- 2026-12-27 done
