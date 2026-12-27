@@ -12,3 +12,21 @@ test("the root page loads at the base URL @smoke", async ({ page }) => {
   await gotoHydrated(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("the task list shows tasks or the empty text, never a load error @smoke", async ({ page }) => {
+  await gotoHydrated(page, "/");
+  const tasks = page.getByRole("region", { name: "Tasks" });
+  await expect(tasks.getByRole("alert")).toHaveCount(0);
+  await expect(tasks.getByRole("list").or(tasks.getByText("No tasks yet."))).toBeVisible();
+});
+
+test("a task added through the form stays after a reload @smoke @writes", async ({ page }) => {
+  const title = `smoke-${crypto.randomUUID()}`;
+  await gotoHydrated(page, "/");
+  await page.getByLabel("Title").fill(title);
+  await page.getByRole("button", { name: /add/i }).click();
+  const tasks = page.getByRole("region", { name: "Tasks" });
+  await expect(tasks.getByRole("listitem").last()).toContainText(title);
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Tasks" }).getByText(title)).toBeVisible();
+});
