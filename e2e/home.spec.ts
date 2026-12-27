@@ -2,18 +2,30 @@ import { expect, test } from "@playwright/test";
 
 import { gotoHydrated } from "./hydration";
 
+// The e2e app runs without TASK_API_URL, so the task list cannot load.
+
 test("home page renders with its landmarks", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "taskboard55-web" })).toBeVisible();
+  await gotoHydrated(page, "/");
+  await expect(page.getByRole("heading", { level: 1, name: "Task board" })).toBeVisible();
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("main")).toHaveAttribute("id", "main-content");
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
-test("the health endpoint is linked and answers", async ({ page, request }) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: "Check health" })).toHaveAttribute("href", "/api/health");
-  expect((await request.get("/api/health")).ok()).toBeTruthy();
+test("a load error replaces the list and the page still answers 200", async ({ page }) => {
+  const response = await gotoHydrated(page, "/");
+  expect(response).not.toBeNull();
+  expect(response?.status()).toBe(200);
+  const tasks = page.getByRole("region", { name: "Tasks" });
+  await expect(tasks.getByRole("alert")).toHaveText("Tasks could not be loaded. Try again later.");
+  await expect(tasks.getByRole("list")).toHaveCount(0);
+});
+
+test("the add-task form is present", async ({ page }) => {
+  await gotoHydrated(page, "/");
+  const add = page.getByRole("region", { name: "Add a task" });
+  await expect(add.getByLabel("Title")).toBeVisible();
+  await expect(add.getByLabel("Due date (optional)")).toBeVisible();
 });
 
 test("unknown routes show the friendly 404", async ({ page }) => {
