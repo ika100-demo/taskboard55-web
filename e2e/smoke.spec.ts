@@ -10,7 +10,10 @@ test.skip(!process.env.SMOKE_BASE_URL, "SMOKE_BASE_URL not set");
 
 test("the root page loads at the base URL @smoke", async ({ page }) => {
   await gotoHydrated(page, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Task board" })).toBeVisible();
+  await expect(page.getByText("Note a task and find it again later.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Tasks" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Add a task" })).toBeVisible();
 });
 
 test("the task list shows tasks or the empty text, never a load error @smoke", async ({ page }) => {

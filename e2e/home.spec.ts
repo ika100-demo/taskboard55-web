@@ -14,7 +14,8 @@ test("home page renders with its landmarks", async ({ page }) => {
 
 test("a load error replaces the list and the page still answers 200", async ({ page }) => {
   const response = await gotoHydrated(page, "/");
-  expect(response?.status() ?? 200).toBe(200);
+  expect(response).not.toBeNull();
+  expect(response?.status()).toBe(200);
   const tasks = page.getByRole("region", { name: "Tasks" });
   await expect(tasks.getByRole("alert")).toHaveText("Tasks could not be loaded. Try again later.");
   await expect(tasks.getByRole("list")).toHaveCount(0);
